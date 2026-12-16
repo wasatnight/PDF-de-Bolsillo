@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "Bundled Barlow face resolves in WPF",
+    "Imports seven real PDF and image pages",
+    "Selection and export commands remain enabled",
+    "Rotate works with glass selection",
+    "Undo restores original page orientations",
+    "Light material applies without resetting composition",
+    "Language toggle updates bound labels",
+    "Scrollbar track exposes native Invoke pattern",
+    "Clicking scrollbar track pages document list",
+    "Export fields and dropdown work in dark-es",
+    "Export fields and dropdown work in dark-en",
+    "Export fields and dropdown work in light-es",
+    "Export fields and dropdown work in light-en",
+    "Original fixture hashes unchanged",
+    "Theme and language preferences round-trip on disk",
+    "Invalid preferences recover to safe defaults"
+  ],
+  "passed": 16
+}

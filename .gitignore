@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+app/
+.verification-runs/
+artifacts/
+work/
+*.zip
+*.pdb
+
+.build-home/
+.impeccable/review/
+.impeccable/live/

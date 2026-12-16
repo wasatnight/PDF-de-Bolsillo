@@ -1,79 +1,85 @@
 <Window x:Class="PdfDeBolsillo.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:PdfDeBolsillo.Services"
- Title="PDF de Bolsillo" Icon="Assets/App.ico" Width="1320" Height="900" MinWidth="840" MinHeight="640" Background="#F3F0E8" Foreground="#292B29" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen" AllowDrop="True" Drop="WindowDrop" DragOver="WindowDragOver" SizeChanged="WindowResized" PreviewKeyDown="WindowKeyDown">
+ Title="PDF de Bolsillo" Icon="Assets/App.ico" Width="1380" Height="960" MinWidth="840" MinHeight="640" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}" FontFamily="{StaticResource BodyFont}" FontSize="13" WindowStartupLocation="CenterScreen" AllowDrop="True" Drop="WindowDrop" DragOver="WindowDragOver" SizeChanged="WindowResized" PreviewKeyDown="WindowKeyDown">
  <Window.Resources><BooleanToVisibilityConverter x:Key="Bool"/></Window.Resources>
- <Grid Background="#F3F0E8">
- <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
- <!-- Una cabecera editorial, sin navegación lateral de aplicación. -->
- <Border x:Name="HeaderRoot" Background="#FFFCF7" BorderBrush="#DAD4C9" BorderThickness="0,0,0,1" Padding="28,20">
+ <Grid Background="{DynamicResource Canvas}">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Grid IsHitTestVisible="False" Grid.RowSpan="2">
+   <Rectangle><Rectangle.Fill><RadialGradientBrush Center="0,0" GradientOrigin="0,0" RadiusX="1" RadiusY="1"><GradientStop Color="{DynamicResource RoseLightColor}" Offset="0"/><GradientStop Color="#00000000" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
+   <Rectangle><Rectangle.Fill><RadialGradientBrush Center="1,0" GradientOrigin="1,0" RadiusX="0.85" RadiusY="0.9"><GradientStop Color="{DynamicResource VioletLightColor}" Offset="0"/><GradientStop Color="#00000000" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
+  </Grid>
+ <!-- Native PDF workspace: glass material, familiar composition layout. -->
+ <Border x:Name="HeaderRoot" Style="{StaticResource GlassPanel}" Padding="24,18" Margin="20,20,20,16">
   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
     <Border Width="36" Height="42" Background="#AD3E20" CornerRadius="3" Margin="0,0,13,0"><TextBlock Text="p." Foreground="White" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-    <StackPanel><TextBlock Text="PDF de Bolsillo" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="23" FontWeight="SemiBold"/><TextBlock Text="{loc:Loc T001}" FontSize="9" Foreground="#69665F" Margin="1,3,0,0"/></StackPanel>
+    <StackPanel><TextBlock Text="PDF de Bolsillo" FontFamily="{StaticResource DisplayFont}" FontSize="34" FontWeight="Bold"/><TextBlock Text="{loc:Loc T001}" FontSize="11" Foreground="{DynamicResource MutedInk}" Margin="1,3,0,0"/></StackPanel>
    </StackPanel>
    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-    <Button x:Name="LanguageButton" Content="{Binding ToggleLabel, Source={x:Static loc:Localizer.Current}}" ToolTip="{Binding ToggleHint, Source={x:Static loc:Localizer.Current}}" Click="ToggleLanguageClick" Padding="11,9" MinWidth="70"/>
+    <Button x:Name="ThemeButton" Click="ToggleThemeClick" ToolTip="{loc:Loc ThemeToggle}" AutomationProperties.Name="{loc:Loc ThemeToggle}" Width="40" Padding="10">
+     <Path Data="M 11 1 A 10 10 0 1 0 21 11 A 8 8 0 0 1 11 1 Z" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" Width="18" Height="18" Stretch="Uniform"/>
+    </Button>
+    <Button x:Name="LanguageButton"  Content="{Binding ToggleLabel, Source={x:Static loc:Localizer.Current}}" ToolTip="{Binding ToggleHint, Source={x:Static loc:Localizer.Current}}" Click="ToggleLanguageClick" Padding="11,9" MinWidth="70"/>
     <Button Content="{loc:Loc T002}" Click="HelpClick" ToolTip="{loc:Loc T003}"/>
     <Button Content="{loc:Loc T004}" Click="OpenClick" Style="{StaticResource Primary}" ToolTip="{loc:Loc T005}"/>
    </StackPanel>
   </Grid>
  </Border>
- <Grid x:Name="WorkspaceRoot" Grid.Row="1">
+ <Grid x:Name="WorkspaceRoot" Grid.Row="1" Margin="20,0,20,20">
   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="InspectorColumn" Width="268"/></Grid.ColumnDefinitions>
-  <Grid Margin="28,24,24,0">
-   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-   <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-    <Button Grid.Column="1" Content="{loc:Loc NewTitle}" Click="NewClick" VerticalAlignment="Center" Background="Transparent" ToolTip="{loc:Loc NewTitle}"/>
-   </Grid>
-   <Border Grid.Row="1" Background="#E9E4DA" CornerRadius="5" Padding="9" Margin="0,0,0,14">
+  <Border Style="{StaticResource GlassPanel}" Margin="0,0,16,0"><Grid Margin="18">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Border Background="{DynamicResource Field}" CornerRadius="12" Padding="9" Margin="0,0,0,18" BorderBrush="{DynamicResource Line}" BorderThickness="1">
     <WrapPanel>
-     <Button Content="↶" FontSize="19" Padding="10,3" Command="{Binding Undo}" ToolTip="{loc:Loc T008}" AutomationProperties.Name="{loc:Loc T009}"/>
-     <Button Content="↷" FontSize="19" Padding="10,3" Command="{Binding Redo}" ToolTip="{loc:Loc T010}" AutomationProperties.Name="{loc:Loc T011}"/>
-     <Border Width="1" Height="23" Background="#CFC7BA" Margin="4,0,12,0"/>
-     <Button Content="{loc:Loc T012}" Command="{Binding Rotate}" ToolTip="{loc:Loc T013}"/>
-     <Button Content="←" Command="{Binding Previous}" ToolTip="{loc:Loc T014}" AutomationProperties.Name="{loc:Loc T015}"/>
-     <Button Content="→" Command="{Binding Next}" ToolTip="{loc:Loc T016}" AutomationProperties.Name="{loc:Loc T017}"/>
+     <Button Padding="10" Command="{Binding Undo}" ToolTip="{loc:Loc T008}" AutomationProperties.Name="{loc:Loc T009}"><Path Data="M 4 6 L 1 9 L 4 12 M 1 9 L 10 9 C 17 9 17 1 10 1 L 6 1" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform"/></Button>
+     <Button Padding="10" Command="{Binding Redo}" ToolTip="{loc:Loc T010}" AutomationProperties.Name="{loc:Loc T011}"><Path Data="M 12 6 L 15 9 L 12 12 M 15 9 L 6 9 C -1 9 -1 1 6 1 L 10 1" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform"/></Button>
+     <Border Width="1" Height="23" Background="{DynamicResource Line}" Margin="4,0,12,0"/>
+     <Button Command="{Binding Rotate}" ToolTip="{loc:Loc T013}"><StackPanel Orientation="Horizontal"><Path Data="M 13 5 A 6 6 0 1 0 14 11 M 13 1 L 13 5 L 9 5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Width="15" Height="15" Stretch="Uniform" Margin="0,0,7,0"/><TextBlock Text="{loc:Loc T012}" VerticalAlignment="Center"/></StackPanel></Button>
+     <Button Command="{Binding Previous}" ToolTip="{loc:Loc T014}" AutomationProperties.Name="{loc:Loc T015}"><Path Data="M 14 8 L 2 8 M 7 3 L 2 8 L 7 13" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform"/></Button>
+     <Button Command="{Binding Next}" ToolTip="{loc:Loc T016}" AutomationProperties.Name="{loc:Loc T017}"><Path Data="M 2 8 L 14 8 M 9 3 L 14 8 L 9 13" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform"/></Button>
      <Button Content="{loc:Loc T018}" Command="{Binding Remove}" ToolTip="{loc:Loc T019}"/>
-     <TextBlock Text="{Binding SelectionCount}" FontSize="11" Foreground="#69665F" VerticalAlignment="Center" Margin="8,5"/>
+     <Button Content="{loc:Loc NewTitle}" Click="NewClick" ToolTip="{loc:Loc NewTitle}"/>
+     <TextBlock Text="{Binding SelectionCount}" FontSize="11" Foreground="{DynamicResource MutedInk}" VerticalAlignment="Center" Margin="8,5"/>
     </WrapPanel>
    </Border>
-   <Grid Grid.Row="2">
+   <Grid Grid.Row="1">
     <ListBox x:Name="PageList" ItemsSource="{Binding Pages}" SelectionMode="Extended" SelectionChanged="SelectionChanged"
       Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
       ScrollViewer.CanContentScroll="False" PreviewMouseLeftButtonDown="PageMouseDown" PreviewMouseMove="PageMouseMove" Drop="PageDrop"
       AutomationProperties.Name="{loc:Loc T020}">
      <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
      <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
-      <Setter Property="Margin" Value="0,0,17,22"/><Setter Property="Padding" Value="9"/><Setter Property="BorderThickness" Value="2"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="Margin" Value="0,0,12,16"/><Setter Property="Padding" Value="9"/><Setter Property="BorderThickness" Value="2"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Background" Value="{DynamicResource Glass}"/>
       <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="Frame" CornerRadius="6" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers>
-       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#EAE4D9"/></Trigger>
-       <Trigger Property="IsSelected" Value="True"><Setter TargetName="Frame" Property="Background" Value="#F4E1D5"/><Setter TargetName="Frame" Property="BorderBrush" Value="#AD3E20"/></Trigger>
-       <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#205CB8"/></Trigger>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="Frame" CornerRadius="12" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+       <Trigger Property="IsSelected" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource Selected}"/><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+       <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
       </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
       <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}"/>
      </Style></ListBox.ItemContainerStyle>
      <ListBox.ItemTemplate><DataTemplate>
       <StackPanel Width="174">
-       <Border Background="#FFFDF8" BorderBrush="#D9D3C8" BorderThickness="1" Height="244">
-        <Grid ClipToBounds="True"><TextBlock Text="{Binding PreviewPlaceholder}" TextWrapping="Wrap" Foreground="#69665F" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center"/><Image Loaded="ThumbnailLoaded" Source="{Binding Thumbnail}" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"><Image.LayoutTransform><RotateTransform Angle="{Binding Rotation}"/></Image.LayoutTransform></Image></Grid>
+       <Border Background="#FFFDF8" BorderBrush="{DynamicResource Line}" BorderThickness="1" Height="244">
+        <Grid ClipToBounds="True"><TextBlock Text="{Binding PreviewPlaceholder}" TextWrapping="Wrap" Foreground="{DynamicResource MutedInk}" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center"/><Image Loaded="ThumbnailLoaded" Source="{Binding Thumbnail}" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"><Image.LayoutTransform><RotateTransform Angle="{Binding Rotation}"/></Image.LayoutTransform></Image></Grid>
        </Border>
        <TextBlock Text="{Binding Source}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,10,0,0" ToolTip="{Binding Source}"/>
-       <TextBlock Text="{Binding OriginalLabel}" Foreground="#69665F" FontSize="10" Margin="0,3,0,0"/>
+       <TextBlock Text="{Binding OriginalLabel}" Foreground="{DynamicResource MutedInk}" FontSize="11" Margin="0,3,0,0"/>
       </StackPanel>
      </DataTemplate></ListBox.ItemTemplate>
     </ListBox>
-    <Border Background="#F3F0E8" Visibility="{Binding IsEmpty, Converter={StaticResource Bool}}" Padding="32" VerticalAlignment="Center">
+    <Border Background="Transparent" Visibility="{Binding IsEmpty, Converter={StaticResource Bool}}" Padding="32" VerticalAlignment="Center">
      <StackPanel HorizontalAlignment="Center" MaxWidth="340">
-      <TextBlock Text="{loc:Loc T021}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="25" TextAlignment="Center" TextWrapping="Wrap"/>
+      <TextBlock Text="{loc:Loc T021}" FontFamily="{StaticResource DisplayFont}" FontSize="32" TextAlignment="Center" TextWrapping="Wrap"/>
       <TextBlock Text="{loc:Loc T022}" Style="{StaticResource Muted}" TextAlignment="Center" Margin="0,14,0,22"/>
       <Button Content="{loc:Loc T004}" Click="OpenClick" Style="{StaticResource Primary}"/>
      </StackPanel>
     </Border>
    </Grid>
-  </Grid>
-  <Border Grid.Column="1" BorderBrush="#DAD4C9" BorderThickness="1,0,0,0" Background="#FAF7F0">
+  </Grid></Border>
+  <Border Grid.Column="1" Style="{StaticResource GlassPanel}">
    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="23,27">
+    <StackPanel Margin="22,24">
      <TextBlock Text="{loc:Loc T024}" Style="{StaticResource Eyebrow}"/>
      <TextBlock Text="{Binding SelectionSource}" Style="{StaticResource Muted}" MinHeight="48"/>
      <Separator/>
@@ -85,28 +91,28 @@
      <TextBlock Text="{loc:Loc T029}" Style="{StaticResource Muted}"/>
      <TextBlock Text="{loc:Loc T030}" Style="{StaticResource Muted}" Margin="0,11,0,0"/>
      <Separator/>
-     <Border BorderBrush="#D9C7B6" BorderThickness="1" CornerRadius="5" Background="#F2E9DD" Padding="13">
+     <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Background="{DynamicResource Field}" Padding="13">
       <StackPanel><TextBlock Text="{loc:Loc T031}" FontWeight="SemiBold" TextWrapping="Wrap" FontSize="12"/><TextBlock Text="{loc:Loc T032}" Style="{StaticResource Muted}" Margin="0,7,0,0"/></StackPanel>
      </Border>
      <TextBlock Text="{loc:Loc ExportTitle}" Style="{StaticResource Eyebrow}" Margin="0,25,0,10"/>
      <TextBlock Text="{Binding OutputPosition}" Style="{StaticResource Muted}"/>
      
-     <Button Content="{loc:Loc T036}" IsEnabled="{Binding CanExport}" Click="ExportClick" Style="{StaticResource Primary}" ToolTip="{loc:Loc ExportComposition}"/>
+     <Button IsEnabled="{Binding CanExport}" Click="ExportClick" Style="{StaticResource Primary}" ToolTip="{loc:Loc ExportComposition}"><StackPanel Orientation="Horizontal"><Path Data="M 8 1 L 8 11 M 4 5 L 8 1 L 12 5 M 2 10 L 2 15 L 14 15 L 14 10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Width="15" Height="15" Stretch="Uniform" Margin="0,0,7,0"/><TextBlock Text="{loc:Loc ExportTitle}" VerticalAlignment="Center"/></StackPanel></Button>
      <WrapPanel Margin="0,10,0,0"><Button Content="{loc:Loc Extract}" IsEnabled="{Binding CanExport}" Click="ExtractClick"/><Button Content="{loc:Loc Split}" IsEnabled="{Binding CanExport}" Click="SplitClick"/></WrapPanel>
     </StackPanel>
    </ScrollViewer>
   </Border>
  </Grid>
- <!-- Diálogo propio: el alcance de la maqueta siempre queda visible. -->
- <Border x:Name="DialogOverlay" Grid.RowSpan="2" Background="#80292B29" Visibility="Collapsed">
-  <Border Width="470" Padding="30" Background="#FFFCF7" CornerRadius="9" HorizontalAlignment="Center" VerticalAlignment="Center">
-   <StackPanel><TextBlock x:Name="DialogTitle" FontWeight="SemiBold" FontSize="18" TextWrapping="Wrap"/><ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto" Margin="0,17,0,24"><TextBlock x:Name="DialogBody" TextWrapping="Wrap" Foreground="#595950" LineHeight="22"/></ScrollViewer><Button x:Name="DialogConfirm" Content="{loc:Loc Continue}" Click="ConfirmDialog" Visibility="Collapsed" Style="{StaticResource Primary}" HorizontalAlignment="Left" Margin="0,0,0,10"/><Button x:Name="DialogClose" Content="{loc:Loc T038}" Click="CloseDialog" Style="{StaticResource Primary}" HorizontalAlignment="Left"/></StackPanel>
+ <!-- In-app confirmations retain keyboard focus and document safety. -->
+ <Border x:Name="DialogOverlay" Grid.RowSpan="2" Background="{DynamicResource Overlay}" Visibility="Collapsed">
+  <Border Width="470" Padding="30" Background="{DynamicResource Popover}" CornerRadius="16" BorderBrush="{DynamicResource GlassEdge}" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+   <StackPanel><TextBlock x:Name="DialogTitle" FontWeight="SemiBold" FontSize="24" FontFamily="{StaticResource DisplayFont}" TextWrapping="Wrap"/><ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto" Margin="0,17,0,24"><TextBlock x:Name="DialogBody" TextWrapping="Wrap" Foreground="{DynamicResource MutedInk}" LineHeight="22"/></ScrollViewer><Button x:Name="DialogConfirm" Content="{loc:Loc Continue}" Click="ConfirmDialog" Visibility="Collapsed" Style="{StaticResource Primary}" HorizontalAlignment="Left" Margin="0,0,0,10"/><Button x:Name="DialogClose" Content="{loc:Loc T038}" Click="CloseDialog" Style="{StaticResource Primary}" HorizontalAlignment="Left"/></StackPanel>
   </Border>
  </Border>
- <Border x:Name="BusyOverlay" Grid.RowSpan="2" Background="#80292B29" Visibility="Collapsed">
-  <Border Background="#FFFCF7" CornerRadius="8" Padding="28" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center">
+ <Border x:Name="BusyOverlay" Grid.RowSpan="2" Background="{DynamicResource Overlay}" Visibility="Collapsed">
+  <Border Background="{DynamicResource Popover}" CornerRadius="16" BorderBrush="{DynamicResource GlassEdge}" BorderThickness="1" Padding="28" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center">
    <StackPanel><TextBlock x:Name="BusyTitle" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
-    <ProgressBar x:Name="BusyProgress" Minimum="0" Maximum="100" Height="8" Foreground="#AD3E20" Margin="0,22"/>
+    <ProgressBar x:Name="BusyProgress" Minimum="0" Maximum="100" Height="8" Foreground="{DynamicResource Accent}" Margin="0,22"/>
     <Button Content="{loc:Loc Cancel}" Click="CancelOperation" HorizontalAlignment="Left"/>
    </StackPanel>
   </Border>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF de Bolsillo — Your PDF workspace</title>
+<meta name="description" content="Merge, split, extract, rotate and rearrange PDFs locally on Windows. Convert JPG and PNG images to PDF. English and Spanish, dark and light themes.">
+<meta name="theme-color" content="#0b0a0e"><link rel="icon" href="assets/app-icon.png">
+<meta property="og:title" content="PDF de Bolsillo — Your PDF workspace"><meta property="og:description" content="Bring documents together. Keep your originals. A local Windows PDF tool."><meta property="og:image" content="https://wasatnight.github.io/PDF-de-Bolsillo/assets/desktop-dark-en.png">
+<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head><body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="topbar"><a class="brand" href="#" aria-label="PDF de Bolsillo home"><img src="assets/app-icon.png" width="34" height="34" alt=""><span>PDF de Bolsillo</span></a>
+<nav aria-label="Main navigation"><a href="#workflow" data-i18n="navHow">How it works</a><a href="https://github.com/wasatnight/PDF-de-Bolsillo">GitHub</a><button id="language" type="button" aria-label="Cambiar a español">ES</button></nav></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><div class="liquid" aria-hidden="true"></div>
+<h1 id="hero-title"><span data-i18n="headline1">Bring PDFs together.</span><br><em data-i18n="headline2">Keep your originals.</em></h1>
+<p class="intro" data-i18n="intro">Merge documents, choose pages, arrange their order and turn images into PDF. A local workspace for Windows, in English and Spanish.</p>
+<div class="hero-actions"><a class="button primary download" href="https://github.com/wasatnight/PDF-de-Bolsillo/releases/download/v0.3.0/PDF-de-Bolsillo-0.3.0-Windows-x64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span data-i18n="download">Download for Windows</span></a><a class="button secondary" href="#preview" data-i18n="see">Explore the workspace</a></div>
+<p class="release-note" data-i18n="release">v0.3.0 · Windows x64 · Local processing · English + Español</p></section>
+<section class="preview" id="preview" aria-labelledby="preview-title"><div class="preview-bar"><h2 id="preview-title" data-i18n="previewTitle">The whole composition, in view.</h2><div class="theme-tabs" role="group" aria-label="Screenshot appearance"><button type="button" data-theme="dark" aria-pressed="true" data-i18n="dark">Dark</button><button type="button" data-theme="light" aria-pressed="false" data-i18n="light">Light</button></div></div>
+<figure><a id="screenshot-link" href="assets/desktop-dark-en.png"><img id="app-preview" src="assets/desktop-dark-en.png" width="1364" height="881" alt="PDF de Bolsillo showing seven example PDF and image pages"></a><figcaption data-i18n="sampleNote">Actual Windows app, with fictional sample documents. Select a theme, or click the image for full size.</figcaption></figure></section>
+<section class="workflow" id="workflow" aria-labelledby="workflow-title"><div class="section-heading"><h2 id="workflow-title" data-i18n="workflowTitle">Open. Arrange.<br>Export your PDF.</h2><p data-i18n="workflowIntro">Edit a composition. Your source documents stay intact.</p></div><ol>
+<li><div><h3 data-i18n="step1">Start with your documents.</h3><p data-i18n="step1Body">Open PDF, JPG and PNG files, or drag them into the window. Each import joins the end of the composition.</p></div></li>
+<li><div><h3 data-i18n="step2">Choose what belongs.</h3><p data-i18n="step2Body">Inspect pages with a double click. Select several, rotate, move or remove them. Undo and redo keep room to adjust.</p></div></li>
+<li><div><h3 data-i18n="step3">Choose the output.</h3><p data-i18n="step3Body">Merge the composition, extract selected pages, or split into files by page or range. Save a separate result.</p></div></li>
+</ol></section>
+<section class="details-section" aria-labelledby="details-title"><h2 id="details-title" data-i18n="detailsTitle">PDF tools, with a clear workflow.</h2>
+<details><summary data-i18n="exportTitle">Merge, extract or split</summary><p data-i18n="exportBody">Use the selection or enter ranges such as 1, 3, 5-8. Image settings include A4, orientation, fit-to-image and margins. Ranges refer to the current output order.</p><img id="export-image" src="assets/export-dark-es.png" width="544" height="724" loading="lazy" alt="Export PDF dialog with page ranges and image settings"></details>
+<details><summary data-i18n="helpTitle">Shortcuts and built-in help</summary><p data-i18n="helpBody">Ctrl+Z and Ctrl+Y undo and redo. Ctrl+R rotates. Delete removes pages. Double click or Enter opens the preview. Escape cancels an operation or closes a dialog.</p><img id="help-image" src="assets/help-dark-es.png" width="1364" height="881" loading="lazy" alt="Built-in help in the actual application"></details>
+<details><summary data-i18n="localTitle">Your documents stay on your computer</summary><p data-i18n="localBody">The Windows application processes files locally and exports independent copies. This GitHub Pages website presents the app; it does not read or process your files.</p></details>
+<details><summary data-i18n="limitsTitle">Document compatibility</summary><p data-i18n="limitsBody">Encrypted or restricted PDFs are rejected. Exported copies do not preserve interactive form fields or valid digital signatures; bookmarks and other annotations may change. Review the result before sharing it.</p></details>
+<details><summary data-i18n="installTitle">How do I run it?</summary><p data-i18n="installBody">Download the Windows ZIP, extract its entire contents, and open PdfDeBolsillo.exe. Keep the included files together. No .NET installation or account is required.</p></details></section>
+<section class="closing"><h2 data-i18n="closing">One composition.<br>Your next document.</h2><a class="button primary download" href="https://github.com/wasatnight/PDF-de-Bolsillo/releases/download/v0.3.0/PDF-de-Bolsillo-0.3.0-Windows-x64.zip" data-i18n="download">Download for Windows</a><p><a href="https://github.com/wasatnight/PDF-de-Bolsillo/releases/tag/v0.3.0" data-i18n="notes">Release notes and source code</a></p></section>
+</main><footer><a class="brand" href="#">PDF de Bolsillo</a><p data-i18n="footer">Built by Iván Solano · A local Windows utility</p><a href="https://github.com/wasatnight/PDF-de-Bolsillo" data-i18n="source">Explore the code</a></footer>
+</body></html>

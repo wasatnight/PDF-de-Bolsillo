@@ -1,84 +1,91 @@
 # PDF de Bolsillo
-Aplicación gratuita y local para Windows, creada en C# / WPF para Ivan Solano. Versión **0.2.1**. Aplicación y publicación aprobadas por su autor.
 
-![Demo acelerada de PDF de Bolsillo](docs/demo.gif)
+**Your PDFs. Put together.** A local Windows workspace to merge, split, extract, rotate and rearrange PDF pages, and turn JPG/PNG images into PDF.
 
-Demo automatizada de la interfaz real a **2×**, con archivos sintéticos. Incluye selección, giro, reordenamiento, ampliación, cambio de idioma y configuración de exportación. Los cinco PDF generados durante la grabación se verificaron; los originales conservaron su contenido.
+[Visit the website](https://wasatnight.github.io/PDF-de-Bolsillo/) · [Download Windows v0.3.0](https://github.com/wasatnight/PDF-de-Bolsillo/releases/download/v0.3.0/PDF-de-Bolsillo-0.3.0-Windows-x64.zip) · [Español](README.es.md)
 
-Repositorio: https://github.com/wasatnight/PDF-de-Bolsillo
+![PDF de Bolsillo 0.3.0, English dark theme](docs/assets/desktop-dark-en.png)
 
-## Abrir el código en Visual
-- **VS Code:** abre PDF-de-Bolsillo.code-workspace, instala la extensión C# recomendada y pulsa F5.
-- **Visual Studio:** abre PDF-de-Bolsillo.sln en una versión compatible con .NET 10.
-- Requiere SDK .NET 10.0.402 o parche compatible; no incluye el SDK en el código fuente.
+## Violeta Líquida — v0.3.0
 
-## Ejecutar
-Abre **app/PdfDeBolsillo.exe**. Conserva todos los archivos de app juntos: incluye .NET, no requiere instalar SDK ni conexión a Internet.
+Black and translucent graphite, soft violet reflections, pink actions, Barlow text and Barlow Condensed headings follow the visual language of StreamVox, Ordena and API Sentinel. A complementary light theme is available. Appearance and language preferences are saved locally between sessions.
 
-Desde PowerShell, situado en esta carpeta:
-    .\app\PdfDeBolsillo.exe
+The original icon, composition workflow, English/Spanish, shortcuts and document safeguards remain. GitHub Pages presents the project; the Windows application processes documents.
 
-Windows x64 con soporte de .NET 10; recomendado Windows 11 actualizado. Usa las API PDF de Windows (contratos mínimos 10.0.19041). No se ha probado en otra computadora.
+## Open, arrange, export
 
-## Usar las funciones
-1. Abre PDF, JPG o PNG, o arrástralos a la ventana. Cada importación se añade al final.
-2. Selecciona con clic, Ctrl+clic o Mayús+clic. Doble clic o Enter amplía la página.
-3. Mueve con arrastrar o los botones de flecha. Gira o quita páginas de la composición.
-4. **Exportar PDF** permite guardar la composición completa (unir).
-5. **Extraer** acepta la selección actual o números: 1, 3, 5-8.
-6. **Separar** crea un archivo por página o un archivo por rango: 1-3, 4-6.
-7. Las imágenes se pueden exportar en A4 vertical/horizontal o tamaño adaptado, con márgenes de 0 a 70 mm. Se conservan proporciones y se aplica orientación EXIF.
+1. Open PDF, JPG and PNG files, or drag them into the window. Each import joins the end of the composition.
+2. Inspect with a double click or Enter. Select several with Ctrl/Shift, rotate, drag to reorder, move with arrows or remove pages.
+3. Export the whole composition to merge it, extract selected pages or enter ranges, or split into files by page/range.
+4. Image settings include A4 portrait/landscape, fit-to-image, and margins from 0 to 70 mm.
 
-Los rangos usan la **posición actual de salida**, de izquierda a derecha y de arriba abajo. El inspector indica esa posición. No son necesariamente los números originales del PDF. Se rechazan páginas fuera del documento, rangos invertidos, repeticiones y superposiciones.
+Ranges refer to the **current output order**, left to right and top to bottom. Repeated, overlapping, reversed and out-of-bounds ranges are rejected. Image settings apply only to images; source PDFs keep their page size and orientation.
 
-**Nueva composición** descarta la composición y su historial con confirmación; los originales no cambian. Historial de hasta 30 acciones. Ctrl+Z/Ctrl+Y deshacen/rehacen; Ctrl+R gira; Supr quita; Alt+flechas mueve. Esc cancela una tarea o cierra el diálogo.
+Ctrl+Z/Ctrl+Y undo/redo; Ctrl+R rotates; Delete removes pages; Alt+arrows moves the selection. Escape cancels work or dismisses a dialog. New composition asks for confirmation and clears the composition/history.
 
-English/Español cambia los controles, ayuda, avisos y previsualización sin perder cambios. Los nombres y el contenido de documentos no se traducen. Idioma por sesión, español al iniciar.
+## Screenshots
 
-## Archivos y seguridad
-Los documentos se copian a una carpeta temporal propia de sesión. La app solo lee los originales. Antes de exportar pide destino, bloquea rutas originales y confirma reemplazos de salidas existentes.
+These captures show the actual WPF app using **fictional sample documents**, included under <code>ejemplos/presentacion/</code>.
 
-Cada resultado se escribe primero a un temporal junto al destino y se publica al terminar. En lotes se preparan todos los resultados antes de publicarlos; si falla la publicación, se intenta revertir el lote. Si una reversión no fuera posible, se informa y se conservan respaldos. No existe una transacción única del sistema de archivos entre varios PDF ni protección ante un apagado abrupto.
+<details><summary>Light theme</summary>
 
-Cancelar detiene antes de publicar; los pasos nativos de lectura, guardado y la fase corta de publicación pueden tener que finalizar antes de atender la cancelación. La app no considera una salida parcial como éxito. Si cierras durante una tarea, la primera pulsación solicita cancelación.
+![English light theme](docs/assets/desktop-light-en.png)
 
-No hay red, servicios de traducción, telemetría ni logs de contenido documental en el código de la aplicación. Los temporales se limpian al cancelar, fallar y cerrar normalmente. Un cierre forzado puede dejar copias en la carpeta PdfDeBolsillo de la carpeta temporal de Windows.
+</details>
 
-## Limitaciones documentales
-PDF cifrados o restringidos se rechazan, incluso si se abren sin pedir contraseña. No se solicitan ni se intentan eludir contraseñas.
+<details><summary>Spanish interface</summary>
 
-La salida es una nueva composición de páginas. **Se omiten campos de formulario y firmas interactivas; sus valores o apariencias pueden perderse. Las firmas digitales no se conservan como válidas.** No se garantiza conservar marcadores, otras anotaciones, etiquetas de accesibilidad ni metadatos. La app presenta el aviso antes de exportar PDF. Usa el original cuando necesites esos elementos.
+![Spanish dark theme](docs/assets/desktop-dark-es.png)
 
-No incluye OCR, edición de texto, firma digital ni compresión avanzada. Límites iniciales: 100 archivos por importación, 2000 páginas por composición, 256 MB por archivo y 40 megapíxeles por imagen. Las miniaturas muestran el contenido original y el giro de composición; los márgenes y el formato de imágenes se aplican al exportar.
+</details>
 
-## Ejemplos
-La carpeta ejemplos contiene dos PDF ordinarios, imágenes de distintas proporciones y casos específicos: Rotado, Formulario, Protegido, Restringido y Dañado. Estos últimos son archivos sintéticos para verificar errores; no contienen datos personales. Los originales tienen hashes de referencia en hashes-originales.json.
+<details><summary>Page ranges and image settings</summary>
 
-## Desarrollar en VS Code
-Requiere SDK .NET 10.0.402 (o parche compatible de esa banda), fijado en global.json. Extensión C# opcional; no requiere Visual Studio. Internet para restaurar paquetes.
+![Actual export dialog](docs/assets/export-dark-en.png)
 
-    dotnet restore .\src\PdfDeBolsillo\PdfDeBolsillo.csproj --configfile .\NuGet.Config -r win-x64 --locked-mode
-    dotnet run --project .\src\PdfDeBolsillo\PdfDeBolsillo.csproj
-    dotnet publish .\src\PdfDeBolsillo\PdfDeBolsillo.csproj -c Release -r win-x64 --self-contained true -o .\app
+</details>
 
-También puedes ejecutar tools/Compilar.ps1. Publica la app autocontenida y copia los avisos legales desde third_party/licenses.
+<details><summary>Expanded page preview</summary>
 
-## Arquitectura y licencias
-- MainWindow / ExportWindow / PagePreviewWindow: vistas y coordinación de tareas.
-- ViewModels/WorkspaceViewModel: composición, selección, historial y comandos MVVM.
-- Files/DocumentSession y PathSafety: copias, recursos y validación de rutas.
-- Services/PdfExportService y PageRanges: composición, escritura temporal y rangos.
-- Services/ThumbnailService e ImageLoader: renderer de Windows, caché de 48 miniaturas y orientación de fotos.
-- Services/Localizer y Localization/Strings.json: catálogo bilingüe local.
+![Actual expanded page preview](docs/assets/preview-dark-en.png)
 
-PDFsharp-WPF 6.2.2 se fija bajo MIT. El renderizado lo resuelve Windows.Data.Pdf, no PDFsharp. Condiciones y versiones en docs/DEPENDENCIAS.md; avisos redistribuidos en app/licencias.
+</details>
 
-## Verificaciones
-Ejecuta tools/Verificar.ps1 para generar un conjunto nuevo de pruebas sin tocar tus documentos. Las pruebas usan exclusivamente ejemplos y guardan resultados en .verification-runs. Requiere permiso de escritura en esta carpeta, no SDK.
+![Interface tour: themes and languages](docs/assets/pdf-bolsillo-0.3.0.gif)
 
-Informes de esta entrega en docs/verificacion-funcional.json, verificacion-independiente.json y auditoria-nuget.json. Fueron revisados también el selector real, la exportación desde la interfaz y renderizados de Poppler. La validación automática no sustituye tu prueba manual ni constituye aprobación funcional.
+The GIF cycles through actual interface captures. It is a visual tour, not a performance benchmark.
 
-## Código y distribución
-El código propio no tiene todavía una licencia de reutilización elegida por el autor. Las dependencias conservan sus licencias y avisos en third_party/licenses. El programa se ofrece gratuitamente.
+## Run on Windows
 
-La grabación de desarrollo es opcional: tools/DemoRecorder.cs solo se incluye al compilar con -p:RecordDemo=true. No forma parte del comportamiento del ejecutable normal. Las capturas de la demo son superficies WPF, nunca el escritorio ni documentos personales.
+Download the Windows ZIP, extract **all** its contents and open <code>PdfDeBolsillo.exe</code>. Keep all included runtime files beside the executable. No .NET installation or account is required.
+
+Windows x64, using Windows PDF APIs with a minimum contract of Windows 10 build 19041. Verified on the development computer; clean-machine certification is not claimed. The executable is unsigned.
+
+Appearance/language are saved in <code>%LOCALAPPDATA%/PDF de Bolsillo/appearance.json</code>, without document content or paths. <code>PDF_BOLSILLO_SETTINGS_DIR</code> selects an isolated preferences directory for tests.
+
+## Original documents and compatibility
+
+- Originals are never overwritten. The app works with temporary session copies and independent output files.
+- Replacing existing outputs requires confirmation. Temporary files and rollback protect previous outputs if writing fails.
+- Encrypted/restricted PDFs, including protected files with an empty opening password, are rejected.
+- PDF export omits interactive form widgets and does not preserve valid digital signatures. Form values/appearance, bookmarks, annotations and metadata may change. The app warns before export; review results before sharing.
+- Limits: 100 files per import, 2,000 pages, 256 MB per file, 40 megapixels per image and 30 undo actions.
+
+## Develop and verify
+
+C#, .NET 10, WPF, PDFsharp-WPF **6.2.2** and Windows.Data.Pdf. Open <code>PDF-de-Bolsillo.code-workspace</code> in VS Code, or <code>PDF-de-Bolsillo.sln</code> in Visual Studio with .NET 10 support.
+
+    .\tools\Compilar.ps1
+    .\tools\Verificar.ps1
+
+SDK 10.0.402 and package versions are pinned. Restore uses NuGet.Config; the Windows package includes the runtime. Review PDFsharp's version-specific license before upgrading.
+
+The visual harness compiles only with <code>-p:RecordDemo=true</code> and is excluded from normal distributions. It uses synthetic files and tests controls, native scrollbar paging, preferences and hashes. See [validation](VALIDATION-0.3.0.md).
+
+## Website
+
+The bilingual static GitHub Pages presentation, fonts and actual app screenshots live in <code>docs/</code>. Pages serves <code>main:/docs</code>. The website does not open, upload or process visitors' documents.
+
+## Third-party notices
+
+The author's source license remains pending selection; public source alone grants no reuse license. PDFsharp 6.2.2, .NET, Windows SDK components and fonts retain their own licenses. Notices are in <code>third_party/licenses/</code> and the Windows package. Barlow and Barlow Condensed use the SIL Open Font License.

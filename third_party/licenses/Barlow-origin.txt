@@ -1,0 +1,1 @@
+Barlow Regular 400, Bold 700 and Barlow Condensed Bold 700. Reused from the owner's Ordena 1.3.0 project; original source google/fonts. SIL Open Font License notices are included. Fonts are embedded resources; no runtime downloads.

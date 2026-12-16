@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T06:08:02.796Z",
+  "title": "Design System: PDF de Bolsillo",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "displayName": "Canvas dark",
+        "wpfSource": "#0B0A0E",
+        "role": "neutral"
+      },
+      "canvas-light": {
+        "displayName": "Canvas light",
+        "wpfSource": "#F3EDF7",
+        "role": "neutral"
+      },
+      "ink": {
+        "displayName": "Ink dark",
+        "wpfSource": "#FCF2FF",
+        "role": "neutral"
+      },
+      "ink-light": {
+        "displayName": "Ink light",
+        "wpfSource": "#261B2E",
+        "role": "neutral"
+      },
+      "muted-ink": {
+        "displayName": "MutedInk dark",
+        "wpfSource": "#E0D4E8",
+        "role": "neutral"
+      },
+      "muted-ink-light": {
+        "displayName": "MutedInk light",
+        "wpfSource": "#5D486B",
+        "role": "neutral"
+      },
+      "line": {
+        "displayName": "Line dark",
+        "wpfSource": "#2BE5CEFF",
+        "role": "neutral"
+      },
+      "line-light": {
+        "displayName": "Line light",
+        "wpfSource": "#3A5E3F71",
+        "role": "neutral"
+      },
+      "glass-edge": {
+        "displayName": "GlassEdge dark",
+        "wpfSource": "#3AE5CEFF",
+        "role": "neutral"
+      },
+      "glass-edge-light": {
+        "displayName": "GlassEdge light",
+        "wpfSource": "#55B89AC9",
+        "role": "neutral"
+      },
+      "shell-base": {
+        "displayName": "ShellBase dark",
+        "wpfSource": "#DD2D2736",
+        "role": "neutral"
+      },
+      "shell-base-light": {
+        "displayName": "ShellBase light",
+        "wpfSource": "#DCFFF9FF",
+        "role": "neutral"
+      },
+      "field": {
+        "displayName": "Field dark",
+        "wpfSource": "#C917141D",
+        "role": "neutral"
+      },
+      "field-light": {
+        "displayName": "Field light",
+        "wpfSource": "#DCFFFBFF",
+        "role": "neutral"
+      },
+      "raised": {
+        "displayName": "Raised dark",
+        "wpfSource": "#18ECE0FF",
+        "role": "neutral"
+      },
+      "raised-light": {
+        "displayName": "Raised light",
+        "wpfSource": "#B0FFFFFF",
+        "role": "neutral"
+      },
+      "hover": {
+        "displayName": "Hover dark",
+        "wpfSource": "#2CF995D2",
+        "role": "neutral"
+      },
+      "hover-light": {
+        "displayName": "Hover light",
+        "wpfSource": "#228A286F",
+        "role": "neutral"
+      },
+      "selected": {
+        "displayName": "Selected dark",
+        "wpfSource": "#70533448",
+        "role": "neutral"
+      },
+      "selected-light": {
+        "displayName": "Selected light",
+        "wpfSource": "#EAEAD2E5",
+        "role": "neutral"
+      },
+      "accent": {
+        "displayName": "Accent dark",
+        "wpfSource": "#F995D2",
+        "role": "primary"
+      },
+      "accent-light": {
+        "displayName": "Accent light",
+        "wpfSource": "#8A286F",
+        "role": "primary"
+      },
+      "accent-ink": {
+        "displayName": "AccentInk dark",
+        "wpfSource": "#260F30",
+        "role": "primary"
+      },
+      "accent-ink-light": {
+        "displayName": "AccentInk light",
+        "wpfSource": "#FFF3FC",
+        "role": "primary"
+      },
+      "accent-end": {
+        "displayName": "AccentEnd dark",
+        "wpfSource": "#F09BD9",
+        "role": "primary"
+      },
+      "accent-end-light": {
+        "displayName": "AccentEnd light",
+        "wpfSource": "#782461",
+        "role": "primary"
+      },
+      "error-ink": {
+        "displayName": "ErrorInk dark",
+        "wpfSource": "#FFB1CE",
+        "role": "neutral"
+      },
+      "error-ink-light": {
+        "displayName": "ErrorInk light",
+        "wpfSource": "#A3224E",
+        "role": "neutral"
+      },
+      "popover": {
+        "displayName": "Popover dark",
+        "wpfSource": "#FF211C29",
+        "role": "neutral"
+      },
+      "popover-light": {
+        "displayName": "Popover light",
+        "wpfSource": "#FFFFF9FF",
+        "role": "neutral"
+      },
+      "overlay": {
+        "displayName": "Overlay dark",
+        "wpfSource": "#AD0B0910",
+        "role": "neutral"
+      },
+      "overlay-light": {
+        "displayName": "Overlay light",
+        "wpfSource": "#8050425A",
+        "role": "neutral"
+      },
+      "rose-light": {
+        "displayName": "RoseLight dark",
+        "wpfSource": "#68623869",
+        "role": "neutral"
+      },
+      "rose-light-light": {
+        "displayName": "RoseLight light",
+        "wpfSource": "#44D3A7D8",
+        "role": "neutral"
+      },
+      "violet-light": {
+        "displayName": "VioletLight dark",
+        "wpfSource": "#665D4279",
+        "role": "neutral"
+      },
+      "violet-light-light": {
+        "displayName": "VioletLight light",
+        "wpfSource": "#55BFA4D9",
+        "role": "neutral"
+      },
+      "highlight": {
+        "displayName": "Highlight dark",
+        "wpfSource": "#15F3DCFF",
+        "role": "neutral"
+      },
+      "highlight-light": {
+        "displayName": "Highlight light",
+        "wpfSource": "#A0FFFFFF",
+        "role": "neutral"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Native display",
+        "purpose": "Embedded Barlow Condensed; native DIP sizing."
+      },
+      "body": {
+        "displayName": "Native body",
+        "purpose": "Embedded Barlow 400/700; requested intermediate weights resolved by WPF."
+      }
+    },
+    "shadows": [
+      {
+        "name": "web-preview",
+        "value": "0 22px 52px #05040888",
+        "purpose": "Website screenshot only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "web-button",
+        "value": "background .18s,transform .18s",
+        "purpose": "Website only; disabled with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "web-container",
+        "value": "1280px"
+      },
+      {
+        "name": "web-mobile",
+        "value": "700px"
+      },
+      {
+        "name": "web-narrow",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Native primary",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CSS translation of dark native layers; numbers represent DIP, not an actual WPF control.",
+      "html": "<button class=\"ds-primary\">Export PDF</button>",
+      "css": ".ds-primary{font:600 13px Barlow,sans-serif;border:1px solid #f995d2;border-radius:18px;padding:9px 13px;min-height:38px;background:linear-gradient(135deg,#f3dcff15,#ffffff00),linear-gradient(135deg,#f09bd9,#f995d2);color:#260f30}.ds-primary:hover{border-color:#f995d2}.ds-primary:focus-visible{outline:2px solid #f995d2}.ds-primary:active{opacity:.72}.ds-primary:disabled{opacity:.42}"
+    },
+    {
+      "name": "Native secondary",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "CSS translation of dark native layers; numbers represent DIP, not an actual WPF control.",
+      "html": "<button class=\"ds-secondary\">Export PDF</button>",
+      "css": ".ds-secondary{font:600 13px Barlow,sans-serif;border:1px solid #e5ceff3a;border-radius:18px;padding:9px 13px;min-height:38px;background:linear-gradient(135deg,#f3dcff15,#ffffff00),#ece0ff18;color:#fcf2ff}.ds-secondary:hover{border-color:#f995d2}.ds-secondary:focus-visible{outline:2px solid #f995d2}.ds-secondary:active{opacity:.72}.ds-secondary:disabled{opacity:.42}"
+    },
+    {
+      "name": "Native export field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "CSS translation of native export field.",
+      "html": "<input class=\"ds-field\" aria-label=\"Output prefix\" value=\"documento\">",
+      "css": ".ds-field{font:13px Barlow,sans-serif;padding:9px;border:1px solid #e5ceff2b;border-radius:10px;background:#17141dc9;color:#fcf2ff}.ds-field:focus-visible{outline:2px solid #f995d2}.ds-field:disabled{opacity:.45}"
+    },
+    {
+      "name": "Native glass panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Native panel translation; alpha layers, no blur.",
+      "html": "<section class=\"ds-panel\">Composition</section>",
+      "css": ".ds-panel{font:13px Barlow,sans-serif;background:#2d2736dd;color:#fcf2ff;border:1px solid #e5ceff3a;border-radius:20px}"
+    },
+    {
+      "name": "Selected page",
+      "kind": "card",
+      "refersTo": "page-selected",
+      "description": "CSS translation; selection remains above hover and document imagery stays untinted.",
+      "html": "<section class=\"ds-page\"><div class=\"ds-paper\">PDF</div>Selected page</section>",
+      "css": ".ds-page{font:13px Barlow,sans-serif;padding:9px;background:#53344870;border:2px solid #f995d2;border-radius:12px;color:#fcf2ff}.ds-paper{width:174px;height:244px;background:#fffdf8;color:#261b2e}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Violeta Líquida, adapted to the document workbench",
+    "overview": "The requested current StreamVox, Ordena and API Sentinel language uses black and translucent graphite, violet and rose ambient light, pink actions and condensed headings. The native PDF composition workflow and original orange p. mark remain the product anchors. Light mode uses pale violet with deep rose actions. Documents stay white and untinted.\n\nThe source of truth is VisualTheme.cs, App.xaml, MainWindow.xaml, ExportWindow.xaml, PagePreviewWindow.xaml and docs/styles.css. Ordena's current DESIGN.md supplies visual provenance, not native geometry. Current captures are docs/assets/desktop-dark-en.png and docs/assets/desktop-light-es.png. Native language and theme choices persist locally; this document makes no publication claim.",
+    "keyCharacteristics": [
+      "Native alpha layers and radial ambient light without OS blur.",
+      "Embedded Barlow body and Barlow Condensed headings.",
+      "Untinted document imagery, existing workflows and safety confirmations.",
+      "Centered bilingual static website with real app screenshots."
+    ],
+    "rules": [
+      {
+        "name": "Document Fidelity",
+        "body": "Keep document imagery untinted; apply theme materials around the paper.",
+        "section": "colors"
+      },
+      {
+        "name": "Native Material",
+        "body": "Reproduce the approved glass character with the implemented native layers; do not import browser backdrop-filter recipes as if they were WPF behavior.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reuse DynamicResource theme brushes and shared control templates.",
+      "Do preserve the original p. mark, white document fidelity, both languages, and visible keyboard focus.",
+      "Do keep native PDF composition geometry and document safety confirmations.",
+      "Do retain both theme palettes and record accessibility limits honestly."
+    ],
+    "donts": [
+      "Don't transplant monitoring navigation, metrics, status colors, or mobile layouts from API Sentinel.",
+      "Don't tint the document raster or replace the original mark to match an accent.",
+      "Don't describe alpha gradients as OS Acrylic, backdrop blur, or proven high-contrast accessibility.",
+      "Don't treat screenshots, successful builds, or this document as independent user acceptance."
+    ]
+  }
+}

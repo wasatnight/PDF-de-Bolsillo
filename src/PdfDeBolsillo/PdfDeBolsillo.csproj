@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows10.0.19041.0</TargetFramework><SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion><UseWPF>true</UseWPF><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AssemblyName>PdfDeBolsillo</AssemblyName><Version>0.2.1</Version><ApplicationIcon>Assets/App.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
-<ItemGroup><Resource Include="Assets/App.ico"/><EmbeddedResource Include="Localization/Strings.json"/><PackageReference Include="PDFsharp-WPF" Version="[6.2.2]"/></ItemGroup><PropertyGroup Condition="'$(RecordDemo)'=='true'"><DefineConstants>$(DefineConstants);DEMO_RECORDING</DefineConstants></PropertyGroup>
-<ItemGroup Condition="'$(RecordDemo)'=='true'"><Compile Include="../../tools/DemoRecorder.cs" Link="DemoRecorder.cs"/></ItemGroup>
+<PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows10.0.19041.0</TargetFramework><SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion><UseWPF>true</UseWPF><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AssemblyName>PdfDeBolsillo</AssemblyName><Version>0.3.0</Version><IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion><ApplicationIcon>Assets/App.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
+<ItemGroup><Resource Include="Assets/App.ico"/><Resource Include="Assets/Fonts/*.ttf"/><EmbeddedResource Include="Localization/Strings.json"/><PackageReference Include="PDFsharp-WPF" Version="[6.2.2]"/></ItemGroup><PropertyGroup Condition="'$(RecordDemo)'=='true'"><DefineConstants>$(DefineConstants);DEMO_RECORDING</DefineConstants></PropertyGroup>
+<ItemGroup Condition="'$(RecordDemo)'=='true'"><Compile Include="../../tools/DemoRecorder.cs" Link="DemoRecorder.cs"/><Compile Include="../../tools/VisualReview.cs" Link="VisualReview.cs"/></ItemGroup>
 </Project>
 
 

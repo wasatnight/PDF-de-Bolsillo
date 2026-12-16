@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "English initial presentation",
+    "Real app screenshot loads",
+    "Light screenshot control",
+    "Spanish language control",
+    "Spanish/light screenshot pair",
+    "export-image loads in Spanish light theme",
+    "help-image loads in Spanish light theme",
+    "No horizontal overflow at 390",
+    "No horizontal overflow at 360",
+    "Reduced motion removes action transitions",
+    "Versioned Windows download link",
+    "No browser errors or failed resource requests"
+  ],
+  "passed": 12,
+  "failures": []
+}

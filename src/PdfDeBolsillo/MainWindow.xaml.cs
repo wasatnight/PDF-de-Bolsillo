@@ -28,7 +28,8 @@ public partial class MainWindow : Window
   InitializeComponent();DataContext=vm;vm.Reset();
   vm.SelectionSync+=()=>{var selected=vm.Selection.ToList();PageList.SelectedItems.Clear();foreach(var p in selected)PageList.SelectedItems.Add(p);};
   vm.CompositionChanged+=()=>{session.Prune(vm.ReferencedDocuments);ScheduleThumbnails();};
-  Localizer.Current.PropertyChanged+=(_,_)=>Language=System.Windows.Markup.XmlLanguage.GetLanguage(Localizer.Current.LanguageTag);
+  Localizer.Current.PropertyChanged+=(_,_)=>{Language=System.Windows.Markup.XmlLanguage.GetLanguage(Localizer.Current.LanguageTag);AppPreferences.Save();};
+  Language=System.Windows.Markup.XmlLanguage.GetLanguage(Localizer.Current.LanguageTag);
   PageList.AddHandler(ScrollViewer.ScrollChangedEvent,new ScrollChangedEventHandler((_,_)=>ScheduleThumbnails()));
   scrollTimer.Tick+=(_,_)=>{scrollTimer.Stop();_ = LoadVisibleAsync();};
   Closing+=OnClosing;
@@ -42,6 +43,7 @@ public partial class MainWindow : Window
   if(operation!=null){operation.Cancel();e.Cancel=true;return;}
   scrollTimer.Stop();lifetime.Cancel();renderCancel.Cancel();thumbnails.Clear();session.Dispose();
  }
+ void ToggleThemeClick(object s,RoutedEventArgs e){VisualTheme.Apply(!VisualTheme.IsLight);AppPreferences.Save();}
  void ToggleLanguageClick(object s,RoutedEventArgs e)=>Localizer.Current.Toggle();
  void SelectionChanged(object s,SelectionChangedEventArgs e)=>vm.Select(PageList.SelectedItems.Cast<PageItem>().ToList());
  async void OpenClick(object s,RoutedEventArgs e)

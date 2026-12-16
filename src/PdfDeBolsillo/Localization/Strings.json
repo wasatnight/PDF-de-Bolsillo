@@ -44,8 +44,8 @@
     "En": "Redo"
   },
   "T012": {
-    "Es": "↻  Girar",
-    "En": "↻  Rotate"
+    "Es": "Girar",
+    "En": "Rotate"
   },
   "T013": {
     "Es": "Girar 90° · Ctrl+R",
@@ -140,8 +140,8 @@
     "En": "Document import and export are coming in the next development stage."
   },
   "T036": {
-    "Es": "Exportar PDF  ↗",
-    "En": "Export PDF  ↗"
+    "Es": "Exportar PDF ↗",
+    "En": "Export PDF ↗"
   },
   "T037": {
     "Es": "Pendiente de implementar tras la aprobación visual",
@@ -538,5 +538,9 @@
   "OperationMessage44": {
     "Es": "Imagen",
     "En": "Image"
+  },
+  "ThemeToggle": {
+    "Es": "Cambiar tema claro / oscuro",
+    "En": "Switch light / dark theme"
   }
 }

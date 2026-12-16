@@ -1,0 +1,17 @@
+{
+  "version": "0.3.0",
+  "screenshots": {
+    "source": "WPF RenderTargetBitmap, actual application compiled with RecordDemo=true; no desktop or personal files captured",
+    "fixtures": "ejemplos/presentacion (fictional, generated locally)",
+    "uiChecks": 16
+  },
+  "gif": {
+    "source": "four actual WPF screenshots, themes/languages",
+    "frames": 4,
+    "durationSeconds": 10.4,
+    "notAWorkflowRecording": true
+  },
+  "fonts": "Barlow / Barlow Condensed, SIL OFL, reused from owner-project Ordena 1.3.0",
+  "liquidVector": "Owner-project StreamVox/Ordena liquid-fallback.svg, decorative website background only",
+  "appIcon": "Original application Assets/App.ico, unchanged; PNG extracted for website"
+}

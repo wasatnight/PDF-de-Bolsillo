@@ -1,0 +1,31 @@
+{
+  "estado": "correcto",
+  "comprobaciones": [
+    "Seis p\u00E1ginas con identidad \u00FAnica",
+    "Miniaturas inmutables reutilizables",
+    "Giro de selecci\u00F3n m\u00FAltiple",
+    "Deshacer giro",
+    "Rehacer giro",
+    "Mover bloque conservando su orden",
+    "Reordenar a la posici\u00F3n de destino",
+    "Renumeraci\u00F3n de la salida",
+    "Quitar todas muestra estado vac\u00EDo",
+    "Acciones bloqueadas sin selecci\u00F3n",
+    "Deshacer eliminaci\u00F3n completa",
+    "Restaurar muestra",
+    "L\u00EDmite inicial del movimiento",
+    "L\u00EDmite final del movimiento",
+    "Cat\u00E1logo biling\u00FCe completo y formatos v\u00E1lidos",
+    "Enlace de interfaz inicial en espa\u00F1ol",
+    "Enlace observable cambia a ingl\u00E9s sin recrear controles",
+    "Inspector y selecci\u00F3n en ingl\u00E9s",
+    "Etiquetas de previsualizaci\u00F3n en ingl\u00E9s",
+    "Idioma conserva nombre y contenido documental",
+    "Idioma conserva composici\u00F3n y rotaciones",
+    "Encabezados de di\u00E1logos traducidos",
+    "Mensajes din\u00E1micos traducidos",
+    "Historial de deshacer conservado al cambiar idioma",
+    "Regreso a espa\u00F1ol sin reiniciar",
+    "Estado vac\u00EDo biling\u00FCe sin selecci\u00F3n"
+  ]
+}
